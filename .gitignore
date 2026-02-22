@@ -1,0 +1,39 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+
+# Secret key
+server/app/serviceAccountKey.json
+open-heart-31eb3-firebase-adminsdk-izdl7-0ab997ea43.json
+
+
+# Admin folder and stuff
+admin/
+script.sql

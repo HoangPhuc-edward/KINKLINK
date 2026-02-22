@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./server
+    ports:
+      - "5000:5000"
+    networks:
+      - mynetwork
+    volumes:
+      - ./server:/app
+    
+    command: >
+      sh -c "npm install && npm run dev"
+
+  mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: hoangphuc
+      MYSQL_DATABASE: my_database
+      MYSQL_USER: hoangphuc
+      MYSQL_PASSWORD: hoangphuc
+    command: --log-bin-trust-function-creators=1
+    ports:
+      - "3307:3306"  
+    networks:
+      - mynetwork
+
+  frontend:
+    build: ./client
+    ports:
+      - "3000:3000"
+    networks:
+      - mynetwork
+    depends_on:
+      - backend
+    volumes:
+      - ./client:/app
+    command: >
+      sh -c "npm install && npm start"
+
+
+networks:
+  mynetwork:
+    driver: bridge
